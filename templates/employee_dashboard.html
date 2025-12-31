@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Dashboard</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>🏦 Banking</h2>
+                <p class="sidebar-role" id="employeeRole"></p>
+            </div>
+            <nav class="sidebar-nav">
+                <button class="nav-btn active" data-view="overview">
+                    <span>📊</span> Dashboard
+                </button>
+                <button class="nav-btn" data-view="search">
+                    <span>🔍</span> Search Customer
+                </button>
+                <button class="nav-btn" data-view="create">
+                    <span>➕</span> Create Account
+                </button>
+                <button class="nav-btn" data-view="transaction">
+                    <span>💰</span> Transactions
+                </button>
+                <button class="nav-btn" data-view="cards">
+                    <span>💳</span> Card Management
+                </button>
+                <button class="nav-btn" data-view="reports">
+                    <span>📈</span> Reports
+                </button>
+                <button class="nav-btn" id="editProfileBtn">
+                    <span>👤</span> Edit Profile
+                </button>
+                <button class="nav-btn" id="changePasswordBtn">
+                    <span>🔒</span> Change Password
+                </button>
+                <button class="nav-btn logout-btn">
+                    <span>🚪</span> Logout
+                </button>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="dashboard-header">
+                <div>
+                    <h1>Welcome, <span id="employeeName"></span></h1>
+                    <p class="subtitle">Branch: <span id="branchName"></span></p>
+                </div>
+            </header>
+
+            <!-- Overview View -->
+            <div id="overviewView" class="view active">
+               
+
+                <!-- Welcome Section -->
+                <div class="welcome-section">
+                    <div class="welcome-icon">👋</div>
+                    <h3>Quick Access to Banking Operations</h3>
+                    <p>Use the navigation menu to access different features and manage your branch operations efficiently.</p>
+                </div>
+
+                <!-- Feature Cards Grid -->
+                <div class="feature-cards-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">🔍</div>
+                        <h4>Search Customer</h4>
+                        <p>Find customer accounts by name or ID</p>
+                        <button class="feature-btn" onclick="document.querySelector('[data-view=search]').click()">
+                            Go to Search →
+                        </button>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">➕</div>
+                        <h4>Create Account</h4>
+                        <p>Open new customer accounts</p>
+                        <button class="feature-btn" onclick="document.querySelector('[data-view=create]').click()">
+                            Create Account →
+                        </button>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">💸</div>
+                        <h4>Transactions</h4>
+                        <p>Process deposits and withdrawals</p>
+                        <button class="feature-btn" onclick="document.querySelector('[data-view=transaction]').click()">
+                            Process Now →
+                        </button>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">💳</div>
+                        <h4>Card Management</h4>
+                        <p>Approve or reject card requests</p>
+                        <button class="feature-btn" onclick="document.querySelector('[data-view=cards]').click()">
+                            Manage Cards →
+                        </button>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">📈</div>
+                        <h4>Reports</h4>
+                        <p>View branch statistics and account details</p>
+                        <button class="feature-btn" onclick="document.querySelector('[data-view=reports]').click()">
+                            View Reports →
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Search Customer View -->
+            <div id="searchView" class="view">
+                <div class="card">
+                    <h3 class="card-title">Search Customer</h3>
+                    <div class="search-bar">
+                        <input type="text" id="searchInput" placeholder="Search by name, customer ID, or account ID">
+                        <button class="btn btn-primary" id="searchBtn">Search</button>
+                    </div>
+                    <div id="searchResults"></div>
+                </div>
+            </div>
+
+            <!-- Create Account View -->
+<div id="createView" class="view">
+    <div class="card">
+        <h3 class="card-title">Create New Account</h3>
+        <form id="createAccountForm">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="custName">Full Name</label>
+                    <input type="text" id="custName" required>
+                </div>
+                <div class="form-group">
+                    <label for="custEmail">Email</label>
+                    <input type="email" id="custEmail" required>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="custPhone">Phone</label>
+                    <input type="tel" id="custPhone" pattern="[0-9]{10}" required>
+                </div>
+                <div class="form-group">
+                    <label for="custDOB">Date of Birth</label>
+                    <input type="date" id="custDOB" required>
+                </div>
+            </div>
+            <!-- ADDED AADHAR FIELD -->
+            <div class="form-group">
+                <label for="custAadhar">Aadhar Number (12 digits)</label>
+                <input type="text" id="custAadhar" pattern="[0-9]{12}" maxlength="12" required placeholder="Enter 12-digit Aadhar number">
+            </div>
+            <div class="form-group">
+                <label for="custAddress">Address</label>
+                <textarea id="custAddress" rows="2" required></textarea>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="custUsername">Username</label>
+                    <input type="text" id="custUsername" required>
+                </div>
+                <div class="form-group">
+                    <label for="custPassword">Password</label>
+                    <input type="password" id="custPassword" minlength="6" required>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="accType">Account Type</label>
+                    <select id="accType" required>
+                        <option value="Savings">Savings</option>
+                        <option value="Current">Current</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="initialBalance">Initial Balance (₹)</label>
+                    <input type="number" id="initialBalance" min="0" step="0.01" value="0" required>
+                </div>
+            </div>
+            <button type="submit" class="btn btn-primary">Create Account</button>
+        </form>
+    </div>
+</div>
+
+            <!-- Transaction View -->
+            <div id="transactionView" class="view">
+                <div class="card">
+                    <h3 class="card-title">Process Transaction</h3>
+                    <form id="transactionForm">
+                        <div class="form-group">
+                            <label for="txnAccountId">Account ID</label>
+                            <input type="number" id="txnAccountId" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="txnType">Transaction Type</label>
+                            <select id="txnType" required>
+                                <option value="Deposit">Deposit</option>
+                                <option value="Withdrawal">Withdrawal</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="txnAmount">Amount (₹)</label>
+                            <input type="number" id="txnAmount" step="0.01" min="1" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="txnDescription">Description (Optional)</label>
+                            <input type="text" id="txnDescription">
+                        </div>
+                        <button type="submit" class="btn btn-primary">Process Transaction</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Cards View -->
+            <div id="cardsView" class="view">
+                <div class="card">
+                    <h3 class="card-title">Pending Card Requests</h3>
+                    <div id="pendingCardsList"></div>
+                </div>
+            </div>
+
+            <!-- Reports View -->
+            <div id="reportsView" class="view">
+                <div class="card">
+                    <h3 class="card-title">Branch Summary</h3>
+                    <div id="branchSummary"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal for Edit Profile -->
+    <div id="editProfileModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Edit Profile</h2>
+            <form id="editProfileForm">
+                <div class="form-group">
+                    <label for="editEmpName">Full Name</label>
+                    <input type="text" id="editEmpName" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Update Profile</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal for Change Password -->
+    <div id="changePasswordModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Change Password</h2>
+            <form id="changePasswordForm">
+                <div class="form-group">
+                    <label for="oldPassword">Old Password</label>
+                    <input type="password" id="oldPassword" required>
+                </div>
+                <div class="form-group">
+                    <label for="newPassword">New Password</label>
+                    <input type="password" id="newPassword" required>
+                </div>
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <input type="password" id="confirmPassword" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Change Password</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+    <div id="loader" class="loader"></div>
+
+    <script src="/static/js/ui.js"></script>
+    <script src="/static/js/api.js"></script>
+    <script src="/static/js/employee.js"></script>
+</body>
+</html>

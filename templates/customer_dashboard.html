@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Dashboard</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>🏦 Banking</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <button class="nav-btn active" data-view="overview">
+                    <span>📊</span> Overview
+                </button>
+                <button class="nav-btn" data-view="transfer">
+                    <span>💸</span> Fund Transfer
+                </button>
+                <button class="nav-btn" data-view="transactions">
+                    <span>📜</span> Transactions
+                </button>
+                <button class="nav-btn" data-view="cards">
+                    <span>💳</span> My Cards
+                </button>
+                <button class="nav-btn" id="editProfileBtn">
+                    <span>👤</span> Edit Profile
+                </button>
+                <button class="nav-btn" id="changePasswordBtn">
+                    <span>🔒</span> Change Password
+                </button>
+                <button class="nav-btn logout-btn">
+                    <span>🚪</span> Logout
+                </button>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="dashboard-header">
+                <div>
+                    <h1>Welcome, <span id="customerName"></span></h1>
+                    <p class="subtitle">Account ID: <span id="accountId"></span></p>
+                </div>
+            </header>
+
+            <!-- Overview View -->
+            <div id="overviewView" class="view active">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">💰</div>
+                        <div class="stat-info">
+                            <p class="stat-label">Current Balance</p>
+                            <h2 class="stat-value">₹<span id="balance">0.00</span></h2>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">📊</div>
+                        <div class="stat-info">
+                            <p class="stat-label">Account Type</p>
+                            <h2 class="stat-value" id="accountType">-</h2>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">✅</div>
+                        <div class="stat-info">
+                            <p class="stat-label">Status</p>
+                            <h2 class="stat-value" id="accountStatus">-</h2>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 class="card-title">Recent Transactions</h3>
+                    <div id="recentTransactions"></div>
+                </div>
+            </div>
+
+            <!-- Fund Transfer View -->
+            <div id="transferView" class="view">
+                <div class="card">
+                    <h3 class="card-title">Transfer Funds</h3>
+                    <form id="transferForm">
+                        <div class="form-group">
+                            <label for="toAccount">Recipient Account ID</label>
+                            <input type="number" id="toAccount" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="amount">Amount (₹)</label>
+                            <input type="number" id="amount" step="0.01" min="1" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Transfer</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Transactions View -->
+            <div id="transactionsView" class="view">
+                <div class="card">
+                    <h3 class="card-title">Transaction History</h3>
+                    <div id="transactionsList"></div>
+                </div>
+            </div>
+
+            <!-- Cards View -->
+            <div id="cardsView" class="view">
+                <div class="cards-header">
+                    <h3>My Cards</h3>
+                    <button class="btn btn-primary" id="requestCardBtn">Request New Card</button>
+                </div>
+                <div id="cardsList"></div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal for Card Request -->
+    <div id="cardRequestModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Request New Card</h2>
+            <form id="cardRequestForm">
+                <div class="form-group">
+                    <label for="cardType">Card Type</label>
+                    <select id="cardType" required>
+                        <option value="Debit">Debit Card</option>
+                        <option value="Credit">Credit Card</option>
+                    </select>
+                </div>
+                <div class="form-group" id="cardLimitGroup" style="display:none;">
+                    <label for="cardLimit">Credit Limit (₹)</label>
+                    <input type="number" id="cardLimit" value="50000" min="10000">
+                </div>
+                <div class="form-group" id="dailyLimitGroup">
+                    <label for="dailyLimit">Daily Limit (₹)</label>
+                    <input type="number" id="dailyLimit" value="10000" min="1000">
+                </div>
+                <button type="submit" class="btn btn-primary">Submit Request</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal for Credit Card Bill -->
+    <div id="billModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Credit Card Bills</h2>
+            <div id="billContent"></div>
+        </div>
+    </div>
+
+    <!-- FIXED: Added Missing Pay Bill Modal -->
+    <div id="payBillModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Pay Credit Card Bill</h2>
+            <form id="payBillForm">
+                <input type="hidden" id="payCardId">
+                <input type="hidden" id="payBillId">
+                <input type="hidden" id="payTotalAmount">
+                <input type="hidden" id="payMinAmount">
+                
+                <div class="form-group">
+                    <label>Total Amount Due</label>
+                    <div style="font-size: 1.2rem; font-weight: 600; color: var(--primary-color);">
+                        ₹<span id="billTotalDisplay">0.00</span>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Minimum Amount Due</label>
+                    <div style="font-size: 1rem; font-weight: 500; color: var(--text-muted);">
+                        ₹<span id="billMinDisplay">0.00</span>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="payAmount">Payment Amount (₹)</label>
+                    <input type="number" id="payAmount" step="0.01" required>
+                    <small style="color: var(--text-muted);">Enter amount between minimum due and total amount</small>
+                </div>
+                
+                <button type="submit" class="btn btn-primary">Confirm Payment</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal for Edit Profile -->
+    <div id="editProfileModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Edit Profile</h2>
+            <form id="editProfileForm">
+                <div class="form-group">
+                    <label for="editCustName">Full Name</label>
+                    <input type="text" id="editCustName" required>
+                </div>
+                <div class="form-group">
+                    <label for="editCustEmail">Email</label>
+                    <input type="email" id="editCustEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="editCustPhone">Phone</label>
+                    <input type="tel" id="editCustPhone" required>
+                </div>
+                <div class="form-group">
+                    <label for="editCustAddress">Address</label>
+                    <textarea id="editCustAddress" rows="3" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Update Profile</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal for Change Password -->
+    <div id="changePasswordModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Change Password</h2>
+            <form id="changePasswordForm">
+                <div class="form-group">
+                    <label for="oldPassword">Old Password</label>
+                    <input type="password" id="oldPassword" required>
+                </div>
+                <div class="form-group">
+                    <label for="newPassword">New Password</label>
+                    <input type="password" id="newPassword" required>
+                </div>
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <input type="password" id="confirmPassword" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Change Password</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+    <div id="loader" class="loader"></div>
+
+    <script src="/static/js/ui.js"></script>
+    <script src="/static/js/api.js"></script>
+    <script src="/static/js/customer.js"></script>
+</body>
+</html>
